@@ -1,0 +1,81 @@
+# .htaccess - SEO & Performance Optimization for Apache Servers
+
+# Enable GZIP compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/ld+json
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # HTML - 1 day
+  ExpiresByType text/html A86400
+  # CSS - 1 year
+  ExpiresByType text/css A31536000
+  # JavaScript - 1 year
+  ExpiresByType application/javascript A31536000
+  ExpiresByType application/x-javascript A31536000
+  # Images - 1 year
+  ExpiresByType image/jpeg A31536000
+  ExpiresByType image/gif A31536000
+  ExpiresByType image/png A31536000
+  ExpiresByType image/webp A31536000
+  ExpiresByType image/svg+xml A31536000
+  ExpiresByType image/x-icon A31536000
+  # Fonts - 1 year
+  ExpiresByType font/ttf A31536000
+  ExpiresByType font/otf A31536000
+  ExpiresByType font/woff A31536000
+  ExpiresByType font/woff2 A31536000
+  ExpiresByType application/font-woff A31536000
+  # Default - 1 day
+  ExpiresDefault A86400
+</IfModule>
+
+# Remove ETag headers
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+
+# Set correct Content-Type headers
+<IfModule mod_mime.c>
+  AddType application/javascript js
+  AddType application/ld+json jsonld
+  AddType image/svg+xml svg svgz
+  AddEncoding gzip svgz
+</IfModule>
+
+# SEO: Remove .html extension from URLs (optional)
+# Uncomment if you want clean URLs
+# RewriteEngine On
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+# Security headers for better SEO score
+<IfModule mod_headers.c>
+  # Prevent clickjacking
+  Header always append X-Frame-Options "SAMEORIGIN"
+  # Enable XSS filter
+  Header always append X-XSS-Protection "1; mode=block"
+  # Prevent MIME sniffing
+  Header always append X-Content-Type-Options "nosniff"
+  # Referrer Policy
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Permissions Policy
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# 404 Error Page (optional)
+# ErrorDocument 404 /404.html

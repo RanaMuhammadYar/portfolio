@@ -1,0 +1,27 @@
+# robots.txt for Muhammad Yar Portfolio
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+Disallow: /admin/
+
+# Specific directives for Google
+User-agent: Googlebot
+Allow: /
+
+# Specific directives for Bing
+User-agent: Bingbot
+Allow: /
+
+# Specific directives for DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Sitemap location
+Sitemap: https://RanaMuhammadYar.github.io/portfolio/sitemap.xml
+
+# Crawl delay (optional - in seconds)
+Crawl-delay: 1
